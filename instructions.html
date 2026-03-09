@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bento Label Printing — User Guide</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f4f6fb;
+    color: #222;
+    padding: 32px 24px;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  header {
+    background: #1a3a6e;
+    color: #fff;
+    border-radius: 10px;
+    padding: 28px 32px 22px;
+    margin-bottom: 28px;
+  }
+  header h1 { font-size: 22px; font-weight: 700; letter-spacing: 0.3px; }
+  header p  { font-size: 13px; color: #b8c8e8; margin-top: 6px; }
+
+  .steps { display: flex; flex-direction: column; gap: 18px; }
+
+  .step {
+    background: #fff;
+    border-radius: 10px;
+    border-left: 5px solid #1a3a6e;
+    padding: 18px 22px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+  }
+  .step-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 10px;
+  }
+  .step-num {
+    background: #1a3a6e;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .step-title { font-size: 15px; font-weight: 700; color: #1a3a6e; }
+  .step p, .step li { font-size: 13.5px; line-height: 1.7; color: #333; }
+  .step ul { padding-left: 20px; margin-top: 6px; }
+
+  .note {
+    background: #fff8e1;
+    border-left: 5px solid #f0c040;
+    border-radius: 8px;
+    padding: 14px 18px;
+    font-size: 13px;
+    color: #555;
+    margin-top: 10px;
+  }
+  .note strong { color: #b8860b; }
+
+  .tip {
+    background: #e8f5e9;
+    border-left: 5px solid #4caf50;
+    border-radius: 8px;
+    padding: 14px 18px;
+    font-size: 13px;
+    color: #2e5e30;
+    margin-top: 10px;
+  }
+  .tip strong { color: #2e7d32; }
+
+  .badge {
+    display: inline-block;
+    background: #e3eaf8;
+    color: #1a3a6e;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 4px;
+    padding: 2px 8px;
+    margin: 2px 2px;
+  }
+
+  .col-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    font-size: 13px;
+  }
+  .col-table th {
+    background: #1a3a6e;
+    color: #fff;
+    padding: 7px 12px;
+    text-align: left;
+  }
+  .col-table td {
+    padding: 7px 12px;
+    border-bottom: 1px solid #e8eaf0;
+  }
+  .col-table tr:last-child td { border-bottom: none; }
+  .col-table tr:nth-child(even) td { background: #f4f6fb; }
+
+  footer {
+    margin-top: 32px;
+    text-align: center;
+    font-size: 12px;
+    color: #aaa;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🍱 Bento Label Printing — Workflow Automation</h1>
+  <p>Quick-start guide for <strong>bento_workflow.exe</strong> &nbsp;·&nbsp; No installation required</p>
+</header>
+
+<div class="steps">
+
+  <!-- LAUNCH -->
+  <div class="step">
+    <div class="step-header">
+      <div class="step-num">▶</div>
+      <div class="step-title">Launch the App</div>
+    </div>
+    <p>Double-click <strong>bento_workflow.exe</strong>. If Windows shows a SmartScreen warning, click <em>"More info"</em> then <em>"Run anyway"</em>.</p>
+    <div class="note"><strong>Note:</strong> No installation needed. The app runs entirely from the single .exe file.</div>
+  </div>
+
+  <!-- STEP 1 -->
+  <div class="step">
+    <div class="step-header">
+      <div class="step-num">1</div>
+      <div class="step-title">Export Orders from the Site</div>
+    </div>
+    <p>Click <strong>"Open Browser &amp; Watch"</strong> — the orders website opens automatically in your browser.</p>
+    <ul>
+      <li>Log in if prompted</li>
+      <li>Select your date range</li>
+      <li>Click <strong>Export Orders</strong></li>
+    </ul>
+    <p style="margin-top:8px">The app detects the downloaded file automatically (waits up to 3 minutes).
+    If auto-detection fails, click <strong>"Browse…"</strong> to select the file manually from your Downloads folder.</p>
+    <div class="tip"><strong>Tip:</strong> Supported file types are CSV, XLS, and XLSX.</div>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="step">
+    <div class="step-header">
+      <div class="step-num">2</div>
+      <div class="step-title">Select the Output Excel File</div>
+    </div>
+    <p>Click <strong>"Browse…"</strong> next to <em>Step 2 — Output Excel File</em> and select the <strong>LabelPrint.xlsx</strong> file you want to append rows into.</p>
+    <div class="note"><strong>Note:</strong> Rows are appended — existing data in the file is never deleted or moved. Duplicate OIDs are automatically skipped.</div>
+  </div>
+
+  <!-- FILTERS -->
+  <div class="step">
+    <div class="step-header">
+      <div class="step-num">☰</div>
+      <div class="step-title">Menu Filters (optional)</div>
+    </div>
+    <p>The filter list controls which menu types are included. Default filters:</p>
+    <p style="margin-top:8px">
+      <span class="badge">bento — contains</span>
+      <span class="badge">set a — exact</span>
+      <span class="badge">set b — exact</span>
+      <span class="badge">set c — exact</span>
+      <span class="badge">set d — exact</span>
+      <span class="badge">set e — exact</span>
+      <span class="badge">set f — exact</span>
+      <span class="badge">set g — exact</span>
+      <span class="badge">pa packed meal — contains</span>
+    </p>
+    <ul style="margin-top:10px">
+      <li><strong>contains</strong> — matches if the word appears anywhere in the menu name (e.g. "Chicken Bento")</li>
+      <li><strong>exact</strong> — only matches if the menu name is exactly that text (e.g. "Set A" only, not "Deluxe Set A")</li>
+      <li>Type a new filter in the box and click <strong>Add</strong> (or press Enter)</li>
+      <li>Select a row and click <strong>Toggle exact/contains</strong> to switch its match mode</li>
+      <li>Select a row and click <strong>Remove</strong> to delete it</li>
+    </ul>
+  </div>
+
+  <!-- RUN -->
+  <div class="step">
+    <div class="step-header">
+      <div class="step-num">3</div>
+      <div class="step-title">Run the Workflow</div>
+    </div>
+    <p>Click <strong>"▶ Run Workflow"</strong>. The Log panel shows progress in real time:</p>
+    <ul>
+      <li><span style="color:#4ec94e">■</span> Green = success</li>
+      <li><span style="color:#f0c040">■</span> Yellow = warning (e.g. no matches found, duplicates skipped)</li>
+      <li><span style="color:#f04040">■</span> Red = error</li>
+    </ul>
+    <p style="margin-top:8px">After filtering, every matched row is listed so you can review the OID, date, and menu before the file is saved.</p>
+  </div>
+
+  <!-- OUTPUT -->
+  <div class="step">
+    <div class="step-header">
+      <div class="step-num">✓</div>
+      <div class="step-title">Output Column Layout</div>
+    </div>
+    <table class="col-table">
+      <tr><th>Column</th><th>Content</th><th>Example</th></tr>
+      <tr><td>A — No.</td><td>Sequential row number</td><td>1, 2, 3…</td></tr>
+      <tr><td>B — Date</td><td>Function date (text)</td><td>9 March 2026</td></tr>
+      <tr><td>C — OID</td><td>Order ID from source file</td><td>10045</td></tr>
+      <tr><td>D — Pax</td><td>Number of guests</td><td>50 PAX</td></tr>
+      <tr><td>E — Vegetarian</td><td>Left blank (fill manually)</td><td>—</td></tr>
+      <tr><td>F — Time</td><td>Function time (text)</td><td>07:00PM</td></tr>
+    </table>
+    <div class="note" style="margin-top:12px"><strong>Rows are sorted by Function Date ascending</strong> before being appended — earliest date first.</div>
+  </div>
+
+</div>
+
+<footer>
+  bento_workflow.exe &nbsp;·&nbsp; For internal use &nbsp;·&nbsp; March 2026
+</footer>
+
+</body>
+</html>

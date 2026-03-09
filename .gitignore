@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual environment
+.venv/
+
+# PyInstaller build artifacts
+build/
+*.spec
+
+# OS
+Thumbs.db
+desktop.ini
+.DS_Store
